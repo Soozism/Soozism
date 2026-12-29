@@ -1,16 +1,19 @@
-## Hi there 👋
+# Alireza Mousavi
 
-<!--
-**Soozism/Soozism** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+**AI/ML Engineer & Backend Developer** — building agents and backend systems with Python, Go, and Rust.
 
-Here are some ideas to get you started:
+![Soozism's 3D contribution graph](./profile-3d-contrib/profile-night-green.svg)
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+## What I work on
+
+- AI agents and LLM-powered systems
+- Backend services and APIs
+- Local-first, capability-based tooling
+
+## Stack
+
+Python · Go · Rust · Django · FastAPI · PostgreSQL · NATS · Docker
+
+## Currently
+
+- AI/ML Engineer and Backend Developer at Andia
