@@ -18,6 +18,28 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           USERNAME: ${{ github.repository_owner }}
+      # The language pie chart credits every commit in a repo to that
+      # repo's single primary language and cannot see private repos,
+      # so it misrepresents the stack. Strip it; keep 3D + radar.
+      - name: Remove language pie chart
+        run: |
+          python3 - <<'PY'
+          import glob, re
+          marker = '<g transform="translate(40, 520)">'
+          for path in glob.glob('profile-3d-contrib/*.svg'):
+              svg = open(path).read()
+              if marker not in svg:
+                  continue
+              start = svg.index(marker)
+              depth = 0
+              for m in re.finditer(r'<g\b|</g>', svg[start:]):
+                  depth += 1 if m.group(0) == '<g' else -1
+                  if depth == 0:
+                      end = start + m.end()
+                      break
+              open(path, 'w').write(svg[:start] + svg[end:])
+              print('stripped pie from', path)
+          PY
       - name: Commit & Push
         run: |
           git config user.name github-actions
